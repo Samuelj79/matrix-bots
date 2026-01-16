@@ -1,0 +1,25 @@
+[Unit]
+Description=Jean Matrix Bot - AI Chat Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/root/jean-matrix-bot-complete
+Environment=PATH=/root/jean-matrix-bot-complete/venv/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/root/jean-matrix-bot-complete/venv/bin/python -m jean.core.bot
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/root/jean-matrix-bot-complete/data /root/jean-matrix-bot-complete/logs
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
